@@ -1,5 +1,7 @@
 # Development storage contract — November 14, 2026
 
+> **Superseded (December 4, 2026):** the football database now lives on Amazon RDS, built and updated by [rice-rsat/foot-etl](https://github.com/rice-rsat/foot-etl). The Supabase source tables described here are no longer updated. Kept for history.
+
 Status: development handoff. On November 14 the lead reported successfully running
 the SQL and seeing the six new tables alongside questions. The agent has not
 independently verified hosted privileges or schema: the local SUPABASE_SECRET_KEY

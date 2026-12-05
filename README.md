@@ -2,6 +2,17 @@
 
 Sprint 1 foundations: a reusable app shell, typed mock data and APIs, generic CSV/JSON preview tools, and isolated CFBD exploration scripts. Product workflows remain provisional.
 
+## Football database
+
+The football database (CFBD, Hudl IQ and PFF data, plus core `team`, `player`,
+`game` and `event` tables) is an Amazon RDS PostgreSQL database updated daily by
+GitHub Actions. Its code, schema documentation and query instructions are in
+[rice-rsat/foot-etl](https://github.com/rice-rsat/foot-etl). Ask the analytics
+lead for read-only analyst credentials; never commit them.
+
+The app and the `riceFB` package do not read from it yet; they still use the
+sample data described below.
+
 ## Local development
 
 Use Node.js 22 or newer (`nvm use` reads `.nvmrc`).

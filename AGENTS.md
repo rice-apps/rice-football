@@ -2,9 +2,32 @@
 
 ## Rice Football Analytics Platform
 
-Updated: November 14, 2026.
+Updated: December 4, 2026.
 
-## Latest handoff — November 14
+## Latest update — December 4
+
+The central football database is built. It is an Amazon RDS PostgreSQL database
+(`rice-football-db`, us-east-1) in the rice-rsat AWS account, and it meets the
+Database Development Grant requirements. Its code lives in a separate repository,
+[rice-rsat/foot-etl](https://github.com/rice-rsat/foot-etl), not in this repo:
+
+- Source-specific tables for CFBD, Hudl IQ and PFF (raw vendor rows kept in
+  `jsonb`), plus core `team`, `player`, `game` and `event` tables that link the
+  sources through `team_xref` / `game_xref`.
+- A daily GitHub Action (and a weekly one for season-level data) that extracts,
+  transforms and loads new data. The 2026 season is fully loaded.
+- Schema documentation in `docs/schema.md` and query instructions (psql, R,
+  Python) in the foot-etl README. Analysts use the read-only `analyst_ro` login.
+
+This supersedes the "no central football database / no ingestion / no scheduled
+jobs" limits in sections 2, 4 and 12, and the Supabase source tables from
+`docs/storage-contract.md`. Do not build ingestion in this repo; change foot-etl.
+Still not done: earlier seasons, Hudl tracking data (Hudl has no NCAA tracking
+files after week 5 of 2024), PFF-over-CFBD precedence views, and pointing the
+`riceFB` R package and the app at the database. The web app code is mirrored in
+[rice-rsat/foot-app](https://github.com/rice-rsat/foot-app).
+
+## Previous handoff — November 14
 
 The six assignments below describe the previous sprint. All six implementations
 are now merged, including PFF client, Q&A setup/verification, report tags/search,
